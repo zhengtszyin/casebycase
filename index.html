@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case by Case | Patient Fundraising Support</title>
+  <meta name="description" content="Case by Case helps terminally ill patients facing financial hardship prepare, launch, and share compassionate fundraising campaigns.">
+  <style>
+    :root {
+      --ink: #20312f;
+      --muted: #5f716e;
+      --paper: #fffaf3;
+      --surface: #ffffff;
+      --teal: #0d7d72;
+      --teal-dark: #075b54;
+      --mint: #dcefeb;
+      --coral: #e9785f;
+      --coral-soft: #ffe1d5;
+      --gold: #e8b75d;
+      --line: #d9e5e1;
+      --shadow: 0 20px 70px rgba(20, 46, 43, .12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(217, 229, 225, .8);
+      background: rgba(255, 250, 243, .92);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      font-size: 1.08rem;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(13, 125, 114, .22);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      line-height: 1;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(233, 120, 95, .28);
+    }
+
+    .btn-primary:hover {
+      background: #d9634f;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--teal-dark);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 12px 26px rgba(20, 46, 43, .1);
+    }
+
+    .hero {
+      width: min(1120px, calc(100% - 32px));
+      min-height: calc(100vh - 76px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+      align-items: center;
+      gap: 46px;
+      padding: 62px 0 42px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 0 18px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--teal-dark);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      max-width: 780px;
+      font-size: clamp(3rem, 7vw, 5.9rem);
+      line-height: .92;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.18rem;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, .8);
+      background: #fff;
+    }
+
+    .proof-strip {
+      width: min(1120px, calc(100% - 32px));
+      margin: -20px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--line);
+      box-shadow: 0 18px 50px rgba(20, 46, 43, .08);
+    }
+
+    .proof-item {
+      min-height: 116px;
+      padding: 24px;
+      background: #fff;
+    }
+
+    .proof-item strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 1.55rem;
+      line-height: 1;
+      color: var(--teal-dark);
+    }
+
+    .proof-item span {
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .band {
+      background: #fff;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .split p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 100%;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-weight: 900;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .story-panel {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f2fbf8, #fff5ee);
+    }
+
+    .story-panel blockquote {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .story-panel p {
+      margin: 18px 0 0;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+      counter-reset: step;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .case-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .case-card {
+      padding: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .case-card .tag {
+      display: inline-flex;
+      margin-bottom: 15px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      color: #983f30;
+      font-size: .78rem;
+      font-weight: 850;
+    }
+
+    .meter {
+      height: 11px;
+      margin: 18px 0 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #edf3f1;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--muted);
+      font-weight: 750;
+      font-size: .92rem;
+    }
+
+    .cta {
+      padding: 70px 0;
+      background: var(--teal-dark);
+      color: #fff;
+    }
+
+    .cta-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .cta h2 {
+      max-width: 640px;
+      margin-bottom: 10px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, .78);
+      font-size: 1.04rem;
+    }
+
+    .cta .btn-primary {
+      background: #fff;
+      color: var(--teal-dark);
+      box-shadow: none;
+      flex: 0 0 auto;
+    }
+
+    .form-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 18px 50px rgba(20, 46, 43, .08);
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #c9d9d5;
+      border-radius: 8px;
+      padding: 12px 13px;
+      color: var(--ink);
+      background: #fbfefd;
+      font: inherit;
+    }
+
+    textarea {
+      grid-column: 1 / -1;
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .fine-print {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer {
+      padding: 34px 0;
+      background: #19322f;
+      color: rgba(255, 255, 255, .74);
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer strong {
+      color: #fff;
+    }
+
+    @media (max-width: 880px) {
+      .nav {
+        min-height: auto;
+        padding: 16px 0;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero,
+      .split,
+      .cta-inner,
+      .form-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 42px;
+      }
+
+      .proof-strip,
+      .grid-3,
+      .case-list {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-strip {
+        margin-top: 0;
+      }
+
+      .cta-inner {
+        align-items: flex-start;
+      }
+
+      textarea,
+      .full {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions,
+      .case-meta {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      h1 {
+        font-size: 3rem;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .card,
+      .case-card,
+      .story-panel,
+      .form-shell {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Case by Case home">
+        <span class="brand-mark">CbC</span>
+        <span>Case by Case</span>
+      </a>
+      <div class="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#process">Process</a>
+        <a href="#cases">Cases</a>
+        <a href="#apply">Apply</a>
+        <a class="btn btn-primary" href="#donate">Donate</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Compassionate fundraising support</p>
+        <h1 id="hero-title">Case by Case</h1>
+        <p class="hero-copy">We help terminally ill patients and their families turn urgent financial need into clear, dignified fundraising campaigns. Every story is handled with care, privacy, and practical support.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apply">Request help</a>
+          <a class="btn btn-secondary" href="#cases">Support a case</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="care-illustration.svg" alt="">
+      </div>
+    </section>
+
+    <div class="proof-strip" aria-label="Case by Case support areas">
+      <div class="proof-item">
+        <strong>1:1</strong>
+        <span>Campaign setup and storytelling support</span>
+      </div>
+      <div class="proof-item">
+        <strong>48 hr</strong>
+        <span>Initial response target for new requests</span>
+      </div>
+      <div class="proof-item">
+        <strong>100%</strong>
+        <span>Focused on patients facing financial hardship</span>
+      </div>
+    </div>
+
+    <section id="mission" class="band" aria-labelledby="mission-title">
+      <div class="container split">
+        <div class="section-head">
+          <p class="eyebrow">Our mission</p>
+          <h2 id="mission-title">No family should have to explain a crisis alone.</h2>
+          <p>Medical hardship often brings sudden expenses, lost income, travel costs, caregiving needs, and bills that arrive faster than help. Case by Case helps families shape a clear appeal, organize details, and share their campaign with dignity.</p>
+        </div>
+        <div class="story-panel">
+          <blockquote>We do the careful work around each case so families can focus on care, time, and one another.</blockquote>
+          <p>Case by Case is not a medical provider or fundraising platform. We help eligible families prepare and strengthen public fundraising pages, including GoFundMe-style campaigns, one patient story at a time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="support-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2 id="support-title">Hands-on help from first draft to first donation.</h2>
+          <p>Families bring the situation. We bring structure, writing help, campaign guidance, and a community-minded way to share the need.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">1</div>
+            <h3>Listen to the case</h3>
+            <p>We learn the patient’s circumstances, immediate financial pressure, consent preferences, and what support would make the greatest difference.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">2</div>
+            <h3>Build the campaign</h3>
+            <p>We help write the story, organize photos and updates, clarify the fundraising goal, and prepare a page that feels truthful and respectful.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">3</div>
+            <h3>Share with care</h3>
+            <p>We prepare outreach language for family, friends, neighbors, faith communities, alumni groups, and local supporters.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="band" aria-labelledby="process-title">
+      <div class="container split">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="process-title">A simple process for a difficult moment.</h2>
+          <p>We keep the path direct so families do not have to manage a complicated intake process while already carrying too much.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div>
+              <h3>Submit a request</h3>
+              <p>A patient, caregiver, social worker, or trusted advocate shares the basic details and the best way to follow up.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>Confirm consent and need</h3>
+              <p>We review the request, confirm permission to share the story, and identify the expenses the campaign will address.</p>
+            </div>
+          </article>
+          <article class="step">
+            <div>
+              <h3>Launch and update</h3>
+              <p>We help prepare the campaign page, launch messaging, and thoughtful updates as the patient’s needs change.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Current cases</p>
+          <h2 id="cases-title">Support can be personal, specific, and immediate.</h2>
+          <p>These sample case cards show how patient campaigns can be presented once Case by Case begins accepting public listings.</p>
+        </div>
+        <div class="case-list">
+          <article class="case-card">
+            <span class="tag">Travel and lodging</span>
+            <h3>A mother seeking treatment two states away</h3>
+            <p>Funds would help cover transportation, short-term lodging, and missed wages for a caregiver during specialist appointments.</p>
+            <div class="meter" aria-hidden="true"><span style="width: 68%"></span></div>
+            <div class="case-meta">
+              <span>$6,800 raised</span>
+              <span>$10,000 goal</span>
+            </div>
+          </article>
+          <article class="case-card">
+            <span class="tag">Caregiving support</span>
+            <h3>A retired neighbor needing home care help</h3>
+            <p>Funds would help with home support, medication-related expenses, and essential bills while family caregivers coordinate care.</p>
+            <div class="meter" aria-hidden="true"><span style="width: 44%"></span></div>
+            <div class="case-meta">
+              <span>$3,100 raised</span>
+              <span>$7,000 goal</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate" class="cta" aria-labelledby="donate-title">
+      <div class="cta-inner">
+        <div>
+          <h2 id="donate-title">Help a family meet the next urgent expense.</h2>
+          <p>Your gift can help patients cover care-related costs, household bills, transportation, and the hidden expenses that come with serious illness.</p>
+        </div>
+        <a class="btn btn-primary" href="#apply">Start with one case</a>
+      </div>
+    </section>
+
+    <section id="apply" class="band" aria-labelledby="apply-title">
+      <div class="container split">
+        <div class="section-head">
+          <p class="eyebrow">Request support</p>
+          <h2 id="apply-title">Tell us who needs help.</h2>
+          <p>This starter form can be connected to email, a database, or a fundraising intake tool later. For now, it gives Case by Case a clean structure for collecting requests.</p>
+          <p class="fine-print">Please avoid sharing private medical records through this demo form.</p>
+        </div>
+        <form class="form-shell">
+          <label>
+            Your name
+            <input type="text" name="name" autocomplete="name" placeholder="Full name">
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label>
+            Relationship
+            <select name="relationship">
+              <option>Patient</option>
+              <option>Family member</option>
+              <option>Caregiver</option>
+              <option>Social worker or advocate</option>
+            </select>
+          </label>
+          <label>
+            Primary need
+            <select name="need">
+              <option>Medical bills</option>
+              <option>Housing or utilities</option>
+              <option>Travel for treatment</option>
+              <option>Caregiving support</option>
+              <option>Other urgent expenses</option>
+            </select>
+          </label>
+          <label class="full">
+            Case summary
+            <textarea name="summary" placeholder="Share the situation, the financial need, and the best way Case by Case can help."></textarea>
+          </label>
+          <button class="btn btn-primary full" type="submit">Send request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>Case by Case</strong> | Patient fundraising support with dignity.</p>
+      <p>hello@casebycase.org</p>
+    </div>
+  </footer>
+</body>
+</html>
